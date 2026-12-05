@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "next": {
+    "NC": 2,
+    "CAPA": 2,
+    "COMPLAINT": 1
+  },
+  "records": [
+    {
+      "id": "NC-0001",
+      "type": "NC",
+      "title": "Burr on DEMO-1001 housing",
+      "owner": "QE Lead",
+      "priority": "high",
+      "state": "DISPOSITION",
+      "opened": "2026-01-05",
+      "due": "2026-02-04",
+      "closed": null,
+      "links": [
+        "CAPA-0001"
+      ],
+      "data": {
+        "disposition": "rework"
+      },
+      "history": [
+        {
+          "at": "2026-01-05",
+          "from": null,
+          "to": "OPEN",
+          "note": "created"
+        },
+        {
+          "at": "2026-01-05",
+          "from": "OPEN",
+          "to": "OPEN",
+          "note": "linked CAPA-0001"
+        },
+        {
+          "at": "2026-01-06",
+          "from": "OPEN",
+          "to": "REVIEW",
+          "note": ""
+        },
+        {
+          "at": "2026-01-07",
+          "from": "REVIEW",
+          "to": "REVIEW",
+          "note": "set disposition=rework"
+        },
+        {
+          "at": "2026-01-07",
+          "from": "REVIEW",
+          "to": "DISPOSITION",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "CAPA-0001",
+      "type": "CAPA",
+      "title": "Fix burr source",
+      "owner": "QE Lead",
+      "priority": "medium",
+      "state": "OPEN",
+      "opened": "2026-01-05",
+      "due": "2026-04-05",
+      "closed": null,
+      "links": [
+        "NC-0001"
+      ],
+      "data": {},
+      "history": [
+        {
+          "at": "2026-01-05",
+          "from": null,
+          "to": "OPEN",
+          "note": "created; linked NC-0001"
+        }
+      ]
+    }
+  ]
+}

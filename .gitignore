@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.tmp
+*.log
+.venv/
+.DS_Store
+# Local working store and config (the committed samples are in samples/)
+/qet-store.json
+/config.json
+/qet-store.json.lock
+/qet-store.json.audit.jsonl

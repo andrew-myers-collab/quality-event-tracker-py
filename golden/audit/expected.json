@@ -1,0 +1,84 @@
+{
+  "steps": [
+    {
+      "args": [
+        "set",
+        "NC-0001",
+        "lot=DEMO-L-0099",
+        "--audit",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "NC-0001: set lot=DEMO-L-0099\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "set",
+        "CAPA-0001",
+        "actions=Replace guide",
+        "--audit",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "CAPA-0001: set actions=Replace guide\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "new",
+        "NC",
+        "--title",
+        "Chip on DEMO-1007 lid",
+        "--owner",
+        "QE",
+        "--link",
+        "CAPA-0001",
+        "--audit",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "NC-0007\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "verify-audit",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "Audit: 3 entries: ok\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "verify-audit",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"entries\": 3,\n  \"findings\": []\n}\n",
+      "stderr": ""
+    }
+  ],
+  "files": {
+    "store.json": "final-store.json",
+    "store.json.audit.jsonl": "final-store.json.audit.jsonl"
+  }
+}

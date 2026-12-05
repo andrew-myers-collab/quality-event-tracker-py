@@ -1,0 +1,237 @@
+{
+  "steps": [
+    {
+      "args": [
+        "effect",
+        "CAPA-0003",
+        "--result",
+        "not-effective",
+        "--note",
+        "Seal width drift came back",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "Effectiveness: CAPA-0003 not effective -> INVESTIGATION\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "move",
+        "CAPA-0002",
+        "ACTION_PLAN",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "QE002 CAPA-0002: INVESTIGATION -> ACTION_PLAN: data.rootCause is required\n"
+    },
+    {
+      "args": [
+        "set",
+        "CAPA-0002",
+        "rootCause=Worn guide",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "CAPA-0002: set rootCause=Worn guide\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "move",
+        "CAPA-0002",
+        "ACTION_PLAN",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "CAPA-0002: INVESTIGATION -> ACTION_PLAN\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "move",
+        "NC-0004",
+        "CANCELLED",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "QE002 NC-0004: OPEN -> CANCELLED: CANCELLED needs --note\n"
+    },
+    {
+      "args": [
+        "move",
+        "NC-0004",
+        "CANCELLED",
+        "--note",
+        "Entered twice",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "NC-0004: OPEN -> CANCELLED\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "move",
+        "NC-0004",
+        "OPEN",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "QE001 NC-0004: CANCELLED -> OPEN is not allowed\n"
+    },
+    {
+      "args": [
+        "new",
+        "SCAR",
+        "--title",
+        "Burrs on DEMO-1001 housing",
+        "--owner",
+        "Supplier QE",
+        "--link",
+        "NC-0001",
+        "--priority",
+        "high",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "SCAR-0001\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "link",
+        "CAPA-0004",
+        "NC-0003",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "Linked CAPA-0004 <-> NC-0003\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "link",
+        "CAPA-0004",
+        "NC-0003",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "QE020 CAPA-0004: already linked to NC-0003\n"
+    },
+    {
+      "args": [
+        "set",
+        "CAPA-0001",
+        "priority=low",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "CAPA-0001: set priority=low\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "set",
+        "CAPA-0001",
+        "id=X",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "QE020 CAPA-0001: field \"id\" is managed by the tool and cannot be set\n"
+    },
+    {
+      "args": [
+        "effect",
+        "CAPA-0001",
+        "--result",
+        "effective",
+        "--note",
+        "x",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "QE001 CAPA-0001: effect needs a CAPA in EFFECTIVENESS_CHECK (record is CAPA in IMPLEMENTATION)\n"
+    },
+    {
+      "args": [
+        "new",
+        "NC",
+        "--title",
+        "Future",
+        "--owner",
+        "QE",
+        "--opened",
+        "2026-04-01",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "QE020 -: --opened 2026-04-01 is after today 2026-03-01\n"
+    },
+    {
+      "args": [
+        "check",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"findings\": [\n    {\n      \"code\": \"QE010\",\n      \"level\": \"ERROR\",\n      \"id\": \"NC-0002\",\n      \"message\": \"link to missing record CAPA-0099\"\n    },\n    {\n      \"code\": \"QE011\",\n      \"level\": \"ERROR\",\n      \"id\": \"CAPA-0001\",\n      \"message\": \"links to NC-0003 but NC-0003 does not link back\"\n    },\n    {\n      \"code\": \"QE012\",\n      \"level\": \"WARN\",\n      \"id\": \"CMP-0002\",\n      \"message\": \"decision clock overdue: due 2026-02-14, data.reportabilityDecision not recorded\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CAPA-0002\",\n      \"message\": \"overdue: due 2026-02-14, 15 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CAPA-0003\",\n      \"message\": \"overdue: due 2025-11-30, 91 days late\"\n    },\n    {\n      \"code\": \"QE016\",\n      \"level\": \"WARN\",\n      \"id\": \"CMP-0001\",\n      \"message\": \"closed complaint marked investigate has no linked CAPA or NC\"\n    }\n  ],\n  \"errors\": 2,\n  \"warnings\": 4\n}\n",
+      "stderr": ""
+    }
+  ],
+  "files": {
+    "store.json": "final-store.json"
+  }
+}

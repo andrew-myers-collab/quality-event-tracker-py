@@ -1,0 +1,141 @@
+{
+  "steps": [
+    {
+      "args": [
+        "check",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 1,
+      "stdout": "QE010 ERROR NC-0002: link to missing record CAPA-0099\nQE011 ERROR CAPA-0001: links to NC-0003 but NC-0003 does not link back\nQE012 WARN  CMP-0002: decision clock overdue: due 2026-02-14, data.reportabilityDecision not recorded\nQE013 WARN  CAPA-0002: overdue: due 2026-02-14, 15 days late\nQE013 WARN  CAPA-0003: overdue: effectiveness check due 2026-02-18, 11 days late\nQE016 WARN  CMP-0001: closed complaint marked investigate has no linked CAPA or NC\nCheck: 2 ERROR, 4 WARN\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "check",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"findings\": [\n    {\n      \"code\": \"QE010\",\n      \"level\": \"ERROR\",\n      \"id\": \"NC-0002\",\n      \"message\": \"link to missing record CAPA-0099\"\n    },\n    {\n      \"code\": \"QE011\",\n      \"level\": \"ERROR\",\n      \"id\": \"CAPA-0001\",\n      \"message\": \"links to NC-0003 but NC-0003 does not link back\"\n    },\n    {\n      \"code\": \"QE012\",\n      \"level\": \"WARN\",\n      \"id\": \"CMP-0002\",\n      \"message\": \"decision clock overdue: due 2026-02-14, data.reportabilityDecision not recorded\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CAPA-0002\",\n      \"message\": \"overdue: due 2026-02-14, 15 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CAPA-0003\",\n      \"message\": \"overdue: effectiveness check due 2026-02-18, 11 days late\"\n    },\n    {\n      \"code\": \"QE016\",\n      \"level\": \"WARN\",\n      \"id\": \"CMP-0001\",\n      \"message\": \"closed complaint marked investigate has no linked CAPA or NC\"\n    }\n  ],\n  \"errors\": 2,\n  \"warnings\": 4\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "overdue",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 1,
+      "stdout": "OVERDUE (3)\n  CAPA-0002  high  INVESTIGATION   due 2026-02-14   15 days late   QE Lead\n  CMP-0002   low   EVALUATION      decision due 2026-02-14   15 days late   Complaint Coordinator\n  CAPA-0003  medium  EFFECTIVENESS_CHECK effect due 2026-02-18   11 days late   Process Engineer\nDUE SOON within 14 days (2)\n  NC-0003    medium  REVIEW          due 2026-03-06   5 days left   Packaging QE\n  CAPA-0001  medium  IMPLEMENTATION  due 2026-03-15   14 days left   Packaging QE\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "overdue",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"today\": \"2026-03-01\",\n  \"window\": 14,\n  \"overdue\": [\n    {\n      \"id\": \"CAPA-0002\",\n      \"type\": \"CAPA\",\n      \"state\": \"INVESTIGATION\",\n      \"priority\": \"high\",\n      \"owner\": \"QE Lead\",\n      \"title\": \"Label smear on DEMO-1001\",\n      \"clock\": \"due\",\n      \"date\": \"2026-02-14\",\n      \"daysLeft\": -15\n    },\n    {\n      \"id\": \"CMP-0002\",\n      \"type\": \"COMPLAINT\",\n      \"state\": \"EVALUATION\",\n      \"priority\": \"low\",\n      \"owner\": \"Complaint Coordinator\",\n      \"title\": \"Pouch hard to open on DEMO-1001\",\n      \"clock\": \"decision\",\n      \"date\": \"2026-02-14\",\n      \"daysLeft\": -15\n    },\n    {\n      \"id\": \"CAPA-0003\",\n      \"type\": \"CAPA\",\n      \"state\": \"EFFECTIVENESS_CHECK\",\n      \"priority\": \"medium\",\n      \"owner\": \"Process Engineer\",\n      \"title\": \"Seal width drift on DEMO-1004\",\n      \"clock\": \"effect\",\n      \"date\": \"2026-02-18\",\n      \"daysLeft\": -11\n    }\n  ],\n  \"dueSoon\": [\n    {\n      \"id\": \"NC-0003\",\n      \"type\": \"NC\",\n      \"state\": \"REVIEW\",\n      \"priority\": \"medium\",\n      \"owner\": \"Packaging QE\",\n      \"title\": \"Label print offset on DEMO-1001 pouch\",\n      \"clock\": \"due\",\n      \"date\": \"2026-03-06\",\n      \"daysLeft\": 5\n    },\n    {\n      \"id\": \"CAPA-0001\",\n      \"type\": \"CAPA\",\n      \"state\": \"IMPLEMENTATION\",\n      \"priority\": \"medium\",\n      \"owner\": \"Packaging QE\",\n      \"title\": \"Pouch label offset repeats across lots\",\n      \"clock\": \"due\",\n      \"date\": \"2026-03-15\",\n      \"daysLeft\": 14\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "overdue",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--window",
+        "30"
+      ],
+      "exit": 1,
+      "stdout": "OVERDUE (3)\n  CAPA-0002  high  INVESTIGATION   due 2026-02-14   15 days late   QE Lead\n  CMP-0002   low   EVALUATION      decision due 2026-02-14   15 days late   Complaint Coordinator\n  CAPA-0003  medium  EFFECTIVENESS_CHECK effect due 2026-02-18   11 days late   Process Engineer\nDUE SOON within 30 days (6)\n  NC-0003    medium  REVIEW          due 2026-03-06   5 days left   Packaging QE\n  CAPA-0001  medium  IMPLEMENTATION  due 2026-03-15   14 days left   Packaging QE\n  CMP-0002   low   EVALUATION      due 2026-03-16   15 days left   Complaint Coordinator\n  NC-0002    low   DISPOSITION     due 2026-03-21   20 days left   Production QE\n  CMP-0003   medium  INVESTIGATION   due 2026-03-22   21 days left   Complaint Coordinator\n  CMP-0004   high  OPEN            due 2026-03-27   26 days left   Complaint Coordinator\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "list",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--open"
+      ],
+      "exit": 0,
+      "stdout": "NC-0002    NC         DISPOSITION          low     due 2026-03-21  Production QE: Wrong torque on DEMO-1004 cap\nNC-0003    NC         REVIEW               medium  due 2026-03-06  Packaging QE: Label print offset on DEMO-1001 pouch\nNC-0004    NC         OPEN                 low     due 2026-04-21  Production QE: Scratch on DEMO-1007 tray lid\nCAPA-0001  CAPA       IMPLEMENTATION       medium  due 2026-03-15  Packaging QE: Pouch label offset repeats across lots\nCAPA-0002  CAPA       INVESTIGATION        high    due 2026-02-14  QE Lead: Label smear on DEMO-1001\nCAPA-0003  CAPA       EFFECTIVENESS_CHECK  medium  due 2025-11-30  Process Engineer: Seal width drift on DEMO-1004\nCMP-0002   COMPLAINT  EVALUATION           low     due 2026-03-16  Complaint Coordinator: Pouch hard to open on DEMO-1001\nCMP-0003   COMPLAINT  INVESTIGATION        medium  due 2026-03-22  Complaint Coordinator: Smeared lot number on DEMO-1001 label\nCMP-0004   COMPLAINT  OPEN                 high    due 2026-03-27  Complaint Coordinator: Tray lid cracked on arrival, DEMO-1007\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "list",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--type",
+        "CAPA",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "[\n  {\n    \"id\": \"CAPA-0001\",\n    \"type\": \"CAPA\",\n    \"title\": \"Pouch label offset repeats across lots\",\n    \"owner\": \"Packaging QE\",\n    \"priority\": \"medium\",\n    \"state\": \"IMPLEMENTATION\",\n    \"opened\": \"2025-12-15\",\n    \"due\": \"2026-03-15\",\n    \"closed\": null,\n    \"links\": [\n      \"NC-0003\"\n    ],\n    \"data\": {\n      \"rootCause\": \"Printer guide worn past limit\",\n      \"actions\": \"Replace guide; add weekly guide check\"\n    },\n    \"history\": [\n      {\n        \"at\": \"2025-12-15\",\n        \"from\": null,\n        \"to\": \"OPEN\",\n        \"note\": \"created\"\n      },\n      {\n        \"at\": \"2025-12-16\",\n        \"from\": \"OPEN\",\n        \"to\": \"INVESTIGATION\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2026-01-10\",\n        \"from\": \"INVESTIGATION\",\n        \"to\": \"INVESTIGATION\",\n        \"note\": \"set rootCause=Printer guide worn past limit\"\n      },\n      {\n        \"at\": \"2026-01-10\",\n        \"from\": \"INVESTIGATION\",\n        \"to\": \"ACTION_PLAN\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2026-01-20\",\n        \"from\": \"ACTION_PLAN\",\n        \"to\": \"ACTION_PLAN\",\n        \"note\": \"set actions=Replace guide; add weekly guide check\"\n      },\n      {\n        \"at\": \"2026-01-21\",\n        \"from\": \"ACTION_PLAN\",\n        \"to\": \"IMPLEMENTATION\",\n        \"note\": \"\"\n      }\n    ]\n  },\n  {\n    \"id\": \"CAPA-0002\",\n    \"type\": \"CAPA\",\n    \"title\": \"Label smear on DEMO-1001\",\n    \"owner\": \"QE Lead\",\n    \"priority\": \"high\",\n    \"state\": \"INVESTIGATION\",\n    \"opened\": \"2025-12-16\",\n    \"due\": \"2026-02-14\",\n    \"closed\": null,\n    \"links\": [\n      \"NC-0001\",\n      \"CMP-0003\"\n    ],\n    \"data\": {\n      \"problem\": \"Smear on 4 of 50 labels\"\n    },\n    \"history\": [\n      {\n        \"at\": \"2025-12-16\",\n        \"from\": null,\n        \"to\": \"OPEN\",\n        \"note\": \"created\"\n      },\n      {\n        \"at\": \"2025-12-16\",\n        \"from\": \"OPEN\",\n        \"to\": \"OPEN\",\n        \"note\": \"set problem=Smear on 4 of 50 labels\"\n      },\n      {\n        \"at\": \"2025-12-18\",\n        \"from\": \"OPEN\",\n        \"to\": \"INVESTIGATION\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2025-12-16\",\n        \"from\": \"INVESTIGATION\",\n        \"to\": \"INVESTIGATION\",\n        \"note\": \"linked NC-0001\"\n      },\n      {\n        \"at\": \"2026-02-10\",\n        \"from\": \"INVESTIGATION\",\n        \"to\": \"INVESTIGATION\",\n        \"note\": \"linked CMP-0003\"\n      }\n    ]\n  },\n  {\n    \"id\": \"CAPA-0003\",\n    \"type\": \"CAPA\",\n    \"title\": \"Seal width drift on DEMO-1004\",\n    \"owner\": \"Process Engineer\",\n    \"priority\": \"medium\",\n    \"state\": \"EFFECTIVENESS_CHECK\",\n    \"opened\": \"2025-09-01\",\n    \"due\": \"2025-11-30\",\n    \"closed\": null,\n    \"links\": [],\n    \"data\": {\n      \"rootCause\": \"Heater bar temperature not controlled\",\n      \"actions\": \"Add closed-loop heater control\",\n      \"implementedOn\": \"2025-11-20\"\n    },\n    \"history\": [\n      {\n        \"at\": \"2025-09-01\",\n        \"from\": null,\n        \"to\": \"OPEN\",\n        \"note\": \"created\"\n      },\n      {\n        \"at\": \"2025-09-03\",\n        \"from\": \"OPEN\",\n        \"to\": \"INVESTIGATION\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2025-09-20\",\n        \"from\": \"INVESTIGATION\",\n        \"to\": \"INVESTIGATION\",\n        \"note\": \"set rootCause=Heater bar temperature not controlled\"\n      },\n      {\n        \"at\": \"2025-09-20\",\n        \"from\": \"INVESTIGATION\",\n        \"to\": \"ACTION_PLAN\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2025-10-08\",\n        \"from\": \"ACTION_PLAN\",\n        \"to\": \"ACTION_PLAN\",\n        \"note\": \"set actions=Add closed-loop heater control\"\n      },\n      {\n        \"at\": \"2025-10-10\",\n        \"from\": \"ACTION_PLAN\",\n        \"to\": \"IMPLEMENTATION\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2025-11-21\",\n        \"from\": \"IMPLEMENTATION\",\n        \"to\": \"IMPLEMENTATION\",\n        \"note\": \"set implementedOn=2025-11-20\"\n      },\n      {\n        \"at\": \"2025-11-21\",\n        \"from\": \"IMPLEMENTATION\",\n        \"to\": \"EFFECTIVENESS_CHECK\",\n        \"note\": \"\"\n      }\n    ]\n  },\n  {\n    \"id\": \"CAPA-0004\",\n    \"type\": \"CAPA\",\n    \"title\": \"Missing IFU in DEMO-1010 kits\",\n    \"owner\": \"QE Lead\",\n    \"priority\": \"high\",\n    \"state\": \"CLOSED\",\n    \"opened\": \"2025-06-02\",\n    \"due\": \"2025-08-01\",\n    \"closed\": \"2025-12-15\",\n    \"links\": [],\n    \"data\": {\n      \"rootCause\": \"Kit checklist did not list the IFU\",\n      \"actions\": \"Update kit checklist; add weight check\",\n      \"implementedOn\": \"2025-09-15\",\n      \"effectiveness\": \"effective\"\n    },\n    \"history\": [\n      {\n        \"at\": \"2025-06-02\",\n        \"from\": null,\n        \"to\": \"OPEN\",\n        \"note\": \"created\"\n      },\n      {\n        \"at\": \"2025-06-03\",\n        \"from\": \"OPEN\",\n        \"to\": \"INVESTIGATION\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2025-06-20\",\n        \"from\": \"INVESTIGATION\",\n        \"to\": \"INVESTIGATION\",\n        \"note\": \"set rootCause=Kit checklist did not list the IFU\"\n      },\n      {\n        \"at\": \"2025-06-20\",\n        \"from\": \"INVESTIGATION\",\n        \"to\": \"ACTION_PLAN\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2025-07-01\",\n        \"from\": \"ACTION_PLAN\",\n        \"to\": \"ACTION_PLAN\",\n        \"note\": \"set actions=Update kit checklist; add weight check\"\n      },\n      {\n        \"at\": \"2025-07-02\",\n        \"from\": \"ACTION_PLAN\",\n        \"to\": \"IMPLEMENTATION\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2025-09-16\",\n        \"from\": \"IMPLEMENTATION\",\n        \"to\": \"IMPLEMENTATION\",\n        \"note\": \"set implementedOn=2025-09-15\"\n      },\n      {\n        \"at\": \"2025-09-16\",\n        \"from\": \"IMPLEMENTATION\",\n        \"to\": \"EFFECTIVENESS_CHECK\",\n        \"note\": \"\"\n      },\n      {\n        \"at\": \"2025-12-15\",\n        \"from\": \"EFFECTIVENESS_CHECK\",\n        \"to\": \"EFFECTIVENESS_CHECK\",\n        \"note\": \"set effectiveness=effective\"\n      },\n      {\n        \"at\": \"2025-12-15\",\n        \"from\": \"EFFECTIVENESS_CHECK\",\n        \"to\": \"CLOSED\",\n        \"note\": \"No missing IFU in 40 lots\"\n      }\n    ]\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "show",
+        "CAPA-0003",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "CAPA-0003  CAPA  EFFECTIVENESS_CHECK\nTitle:    Seal width drift on DEMO-1004\nOwner:    Process Engineer\nPriority: medium\nOpened:   2025-09-01   Due: 2025-11-30   Closed: -\nLinks:    -\nData:\n  rootCause: Heater bar temperature not controlled\n  actions: Add closed-loop heater control\n  implementedOn: 2025-11-20\nClocks:\n  daysOpen: 181\n  due: 2025-11-30\n  daysLeft: -91\n  effectDue: 2026-02-18\n  effectDaysLeft: -11\nHistory:\n  2025-09-01  - -> OPEN  created\n  2025-09-03  OPEN -> INVESTIGATION  \n  2025-09-20  INVESTIGATION -> INVESTIGATION  set rootCause=Heater bar temperature not controlled\n  2025-09-20  INVESTIGATION -> ACTION_PLAN  \n  2025-10-08  ACTION_PLAN -> ACTION_PLAN  set actions=Add closed-loop heater control\n  2025-10-10  ACTION_PLAN -> IMPLEMENTATION  \n  2025-11-21  IMPLEMENTATION -> IMPLEMENTATION  set implementedOn=2025-11-20\n  2025-11-21  IMPLEMENTATION -> EFFECTIVENESS_CHECK  \n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "show",
+        "CMP-0002",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"id\": \"CMP-0002\",\n  \"type\": \"COMPLAINT\",\n  \"title\": \"Pouch hard to open on DEMO-1001\",\n  \"owner\": \"Complaint Coordinator\",\n  \"priority\": \"low\",\n  \"state\": \"EVALUATION\",\n  \"opened\": \"2026-01-15\",\n  \"due\": \"2026-03-16\",\n  \"closed\": null,\n  \"links\": [],\n  \"data\": {\n    \"receivedOn\": \"2026-01-15\",\n    \"customer\": \"Example Clinic B\"\n  },\n  \"history\": [\n    {\n      \"at\": \"2026-01-15\",\n      \"from\": null,\n      \"to\": \"OPEN\",\n      \"note\": \"created\"\n    },\n    {\n      \"at\": \"2026-01-15\",\n      \"from\": \"OPEN\",\n      \"to\": \"OPEN\",\n      \"note\": \"set receivedOn=2026-01-15, customer=Example Clinic B\"\n    },\n    {\n      \"at\": \"2026-01-16\",\n      \"from\": \"OPEN\",\n      \"to\": \"EVALUATION\",\n      \"note\": \"\"\n    }\n  ],\n  \"clocks\": {\n    \"daysOpen\": 45,\n    \"due\": \"2026-03-16\",\n    \"daysLeft\": 15,\n    \"decisionDue\": \"2026-02-14\",\n    \"decisionOverdue\": true\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "show",
+        "NC-9999",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "QE003 NC-9999: no such record\n"
+    }
+  ],
+  "files": {}
+}

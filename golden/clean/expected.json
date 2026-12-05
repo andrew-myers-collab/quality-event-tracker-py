@@ -1,0 +1,82 @@
+{
+  "steps": [
+    {
+      "args": [
+        "check",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-01-20"
+      ],
+      "exit": 0,
+      "stdout": "Check: 0 ERROR, 0 WARN\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "check",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-01-20",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"findings\": [],\n  \"errors\": 0,\n  \"warnings\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "overdue",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-01-20",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"today\": \"2026-01-20\",\n  \"window\": 14,\n  \"overdue\": [],\n  \"dueSoon\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "list",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-01-20"
+      ],
+      "exit": 0,
+      "stdout": "NC-0001    NC         DISPOSITION          high    due 2026-02-04  QE Lead: Burr on DEMO-1001 housing\nCAPA-0001  CAPA       OPEN                 medium  due 2026-04-05  QE Lead: Fix burr source\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "show",
+        "NC-0001",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-01-20"
+      ],
+      "exit": 0,
+      "stdout": "NC-0001  NC  DISPOSITION\nTitle:    Burr on DEMO-1001 housing\nOwner:    QE Lead\nPriority: high\nOpened:   2026-01-05   Due: 2026-02-04   Closed: -\nLinks:    CAPA-0001\nData:\n  disposition: rework\nClocks:\n  daysOpen: 15\n  due: 2026-02-04\n  daysLeft: 15\nHistory:\n  2026-01-05  - -> OPEN  created\n  2026-01-05  OPEN -> OPEN  linked CAPA-0001\n  2026-01-06  OPEN -> REVIEW  \n  2026-01-07  REVIEW -> REVIEW  set disposition=rework\n  2026-01-07  REVIEW -> DISPOSITION  \n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "scar-report",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-01-20"
+      ],
+      "exit": 0,
+      "stdout": "(no SCAR records)\n",
+      "stderr": ""
+    }
+  ],
+  "files": {}
+}

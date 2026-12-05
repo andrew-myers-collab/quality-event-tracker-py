@@ -1,0 +1,143 @@
+{
+  "steps": [
+    {
+      "args": [
+        "scar-report",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 1,
+      "stdout": "Demo Supplier A\n  total 3  open 2  closed 1  cancelled 0\n  response overdue 1 (SCAR-0002)  reissues 1\n  mean days to response 10.0  mean days to close 67.0\nDemo Supplier B\n  total 1  open 1  closed 0  cancelled 0\n  response overdue 0  reissues 0\n  mean days to response 20.0  mean days to close -\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "scar-report",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"today\": \"2026-03-01\",\n  \"suppliers\": [\n    {\n      \"supplier\": \"Demo Supplier A\",\n      \"total\": 3,\n      \"open\": 2,\n      \"closed\": 1,\n      \"cancelled\": 0,\n      \"responseOverdue\": 1,\n      \"responseOverdueIds\": [\n        \"SCAR-0002\"\n      ],\n      \"reissues\": 1,\n      \"meanDaysToResponse\": 10,\n      \"meanDaysToClose\": 67\n    },\n    {\n      \"supplier\": \"Demo Supplier B\",\n      \"total\": 1,\n      \"open\": 1,\n      \"closed\": 0,\n      \"cancelled\": 0,\n      \"responseOverdue\": 0,\n      \"responseOverdueIds\": [],\n      \"reissues\": 0,\n      \"meanDaysToResponse\": 20,\n      \"meanDaysToClose\": null\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "scar-report",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--supplier",
+        "Demo Supplier B"
+      ],
+      "exit": 0,
+      "stdout": "Demo Supplier B\n  total 1  open 1  closed 0  cancelled 0\n  response overdue 0  reissues 0\n  mean days to response 20.0  mean days to close -\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "scar-report",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--supplier",
+        "Nobody"
+      ],
+      "exit": 0,
+      "stdout": "(no SCAR records)\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "check",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 1,
+      "stdout": "QE010 ERROR NC-0002: link to missing record CAPA-0099\nQE011 ERROR CAPA-0001: links to NC-0003 but NC-0003 does not link back\nQE012 WARN  CMP-0002: decision clock overdue: due 2026-02-14, data.reportabilityDecision not recorded\nQE013 WARN  CAPA-0002: overdue: due 2026-02-14, 15 days late\nQE013 WARN  CAPA-0003: overdue: effectiveness check due 2026-02-18, 11 days late\nQE016 WARN  CMP-0001: closed complaint marked investigate has no linked CAPA or NC\nQE030 WARN  SCAR-0003: SCAR has no linked NC or CAPA\nQE032 WARN  SCAR-0002: supplier response overdue: due 2026-02-21, 8 days late\nQE034 WARN  SCAR-0003: supplier \"Demo Supplier A\" has 3 SCARs opened in the last 365 days\nCheck: 2 ERROR, 7 WARN\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "check",
+        "--store",
+        "{store}",
+        "--today",
+        "2030-01-01",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"findings\": [\n    {\n      \"code\": \"QE010\",\n      \"level\": \"ERROR\",\n      \"id\": \"NC-0002\",\n      \"message\": \"link to missing record CAPA-0099\"\n    },\n    {\n      \"code\": \"QE011\",\n      \"level\": \"ERROR\",\n      \"id\": \"CAPA-0001\",\n      \"message\": \"links to NC-0003 but NC-0003 does not link back\"\n    },\n    {\n      \"code\": \"QE012\",\n      \"level\": \"WARN\",\n      \"id\": \"CMP-0002\",\n      \"message\": \"decision clock overdue: due 2026-02-14, data.reportabilityDecision not recorded\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CAPA-0001\",\n      \"message\": \"overdue: due 2026-03-15, 1388 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CAPA-0002\",\n      \"message\": \"overdue: due 2026-02-14, 1417 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CAPA-0003\",\n      \"message\": \"overdue: effectiveness check due 2026-02-18, 1413 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CMP-0002\",\n      \"message\": \"overdue: due 2026-03-16, 1387 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CMP-0003\",\n      \"message\": \"overdue: due 2026-03-22, 1381 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"CMP-0004\",\n      \"message\": \"overdue: due 2026-03-27, 1376 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"NC-0002\",\n      \"message\": \"overdue: due 2026-03-21, 1382 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"NC-0003\",\n      \"message\": \"overdue: due 2026-03-06, 1397 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"NC-0004\",\n      \"message\": \"overdue: due 2026-04-21, 1351 days late\"\n    },\n    {\n      \"code\": \"QE013\",\n      \"level\": \"WARN\",\n      \"id\": \"SCAR-0003\",\n      \"message\": \"overdue: due 2026-05-21, 1321 days late\"\n    },\n    {\n      \"code\": \"QE016\",\n      \"level\": \"WARN\",\n      \"id\": \"CMP-0001\",\n      \"message\": \"closed complaint marked investigate has no linked CAPA or NC\"\n    },\n    {\n      \"code\": \"QE030\",\n      \"level\": \"WARN\",\n      \"id\": \"SCAR-0003\",\n      \"message\": \"SCAR has no linked NC or CAPA\"\n    },\n    {\n      \"code\": \"QE032\",\n      \"level\": \"WARN\",\n      \"id\": \"SCAR-0002\",\n      \"message\": \"supplier response overdue: due 2026-02-21, 1410 days late\"\n    },\n    {\n      \"code\": \"QE033\",\n      \"level\": \"WARN\",\n      \"id\": \"SCAR-0004\",\n      \"message\": \"SCAR verification overdue: due 2026-05-21, 1321 days late\"\n    }\n  ],\n  \"errors\": 2,\n  \"warnings\": 15\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "overdue",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-02-14",
+        "--window",
+        "0"
+      ],
+      "exit": 0,
+      "stdout": "OVERDUE (0)\n  (none)\nDUE SOON within 0 days (1)\n  CAPA-0002  high  INVESTIGATION   due 2026-02-14   0 days left   QE Lead\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "overdue",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-02-14",
+        "--window",
+        "0",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"today\": \"2026-02-14\",\n  \"window\": 0,\n  \"overdue\": [],\n  \"dueSoon\": [\n    {\n      \"id\": \"CAPA-0002\",\n      \"type\": \"CAPA\",\n      \"state\": \"INVESTIGATION\",\n      \"priority\": \"high\",\n      \"owner\": \"QE Lead\",\n      \"title\": \"Label smear on DEMO-1001\",\n      \"clock\": \"due\",\n      \"date\": \"2026-02-14\",\n      \"daysLeft\": 0\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "show",
+        "SCAR-0001",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01"
+      ],
+      "exit": 0,
+      "stdout": "SCAR-0001  SCAR  CLOSED\nTitle:    Burrs on DEMO-1001 housing from molder\nOwner:    Supplier QE\nPriority: medium\nOpened:   2025-12-11   Due: 2026-02-09   Closed: 2026-02-16\nLinks:    NC-0001\nData:\n  supplier: Demo Supplier A\n  partCode: DEMO-1001\n  problem: Burr on edge, 12 parts\n  issuedOn: 2026-01-02\n  responseReceivedOn: 2026-01-12\n  supplierRootCause: Worn trim die\n  supplierAction: Replace die; add die wear check\n  responseDecision: accepted\n  responseHistory: [{\"on\":\"2026-01-02\",\"reason\":\"rejected\",\"note\":\"Root cause not shown by data\"}]\n  responseRounds: 1\n  verificationResult: effective\n  acceptedOn: 2026-01-14\n  verificationPlan: Inspect next 3 lots at receipt\n  verifiedOn: 2026-02-16\nClocks:\n  daysOpen: 67\n  due: 2026-02-09\n  daysLeft: -20\n  responseDue: 2026-02-01\n  responseDaysLeft: -28\n  verifyDue: 2026-04-14\n  verifyDaysLeft: 44\nHistory:\n  2025-12-11  - -> OPEN  created; linked NC-0001\n  2025-12-12  OPEN -> OPEN  set supplier=Demo Supplier A, partCode=DEMO-1001, problem=Burr on edge, 12 parts, issuedOn=2025-12-12\n  2025-12-12  OPEN -> ISSUED  \n  2025-12-29  ISSUED -> ISSUED  set responseReceivedOn=2025-12-29, supplierRootCause=Operator error, supplierAction=Retrain operator\n  2025-12-29  ISSUED -> RESPONSE_REVIEW  \n  2026-01-02  RESPONSE_REVIEW -> RESPONSE_REVIEW  set responseDecision=rejected\n  2026-01-02  RESPONSE_REVIEW -> ISSUED  Root cause not shown by data\n  2026-01-12  ISSUED -> ISSUED  set responseReceivedOn=2026-01-12, supplierRootCause=Worn trim die, supplierAction=Replace die; add die wear check\n  2026-01-12  ISSUED -> RESPONSE_REVIEW  \n  2026-01-14  RESPONSE_REVIEW -> RESPONSE_REVIEW  set responseDecision=accepted, acceptedOn=2026-01-14, verificationPlan=Inspect next 3 lots at receipt\n  2026-01-14  RESPONSE_REVIEW -> VERIFICATION  \n  2026-02-16  VERIFICATION -> VERIFICATION  set verificationResult=effective, verifiedOn=2026-02-16\n  2026-02-16  VERIFICATION -> CLOSED  3 lots pass, no burrs\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "show",
+        "SCAR-0002",
+        "--store",
+        "{store}",
+        "--today",
+        "2026-03-01",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"id\": \"SCAR-0002\",\n  \"type\": \"SCAR\",\n  \"title\": \"Cap torque out of range on DEMO-1004\",\n  \"owner\": \"Supplier QE\",\n  \"priority\": \"low\",\n  \"state\": \"ISSUED\",\n  \"opened\": \"2026-01-21\",\n  \"due\": \"2026-04-21\",\n  \"closed\": null,\n  \"links\": [\n    \"NC-0002\"\n  ],\n  \"data\": {\n    \"supplier\": \"Demo Supplier A\",\n    \"partCode\": \"DEMO-1004\",\n    \"problem\": \"Torque low on 5 of 20 caps\",\n    \"issuedOn\": \"2026-01-22\"\n  },\n  \"history\": [\n    {\n      \"at\": \"2026-01-21\",\n      \"from\": null,\n      \"to\": \"OPEN\",\n      \"note\": \"created; linked NC-0002\"\n    },\n    {\n      \"at\": \"2026-01-22\",\n      \"from\": \"OPEN\",\n      \"to\": \"OPEN\",\n      \"note\": \"set supplier=Demo Supplier A, partCode=DEMO-1004, problem=Torque low on 5 of 20 caps, issuedOn=2026-01-22\"\n    },\n    {\n      \"at\": \"2026-01-22\",\n      \"from\": \"OPEN\",\n      \"to\": \"ISSUED\",\n      \"note\": \"\"\n    }\n  ],\n  \"clocks\": {\n    \"daysOpen\": 39,\n    \"due\": \"2026-04-21\",\n    \"daysLeft\": 51,\n    \"responseDue\": \"2026-02-21\",\n    \"responseDaysLeft\": -8\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "files": {}
+}
