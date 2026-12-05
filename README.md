@@ -1,5 +1,7 @@
 # quality-event-tracker-py
 
+[![ci](https://github.com/andrew-myers-collab/quality-event-tracker-py/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/quality-event-tracker-py/actions/workflows/ci.yml)
+
 Python port of `quality-event-tracker`. Small teams often track nonconformances (NC), CAPAs, complaints, and supplier corrective action requests (SCAR) in spreadsheets with no workflow rules. Records skip steps, and due dates pass without notice. This tool keeps these records in one local JSON file. It enforces a state workflow per record type, runs due-date clocks, and reports overdue items and effectiveness checks. This port gives the same rules, rule IDs, messages, and results as the original (JavaScript), so a reader can compare the two. It is a light tracker and a teaching model. It uses the Python standard library only.
 
 ## Quick start
